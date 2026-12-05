@@ -4,7 +4,7 @@
 // and "open folder" for the packet mirror on this PC.
 
 import { build, scoreOf, isoLocal, today, urgentAlerts, followUps, mailActions, mailConfirmRows, systemStatus, calendarDays, profileView, profilesOf, PROFILES, platformRating, platformFilter, PLATFORM_FILTERS } from './mission-model.mjs?v=sample-2';
-import { renderWarRoom, initWarRoom, warRoomOn } from './warroom.js?v=interactive-1';
+import { renderWarRoom, initWarRoom, warRoomOn } from './warroom.js?v=nocap-1';
 import { renderSampleDocument } from './sample-documents.mjs?v=workflow-1';
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

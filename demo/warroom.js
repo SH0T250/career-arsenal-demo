@@ -1,8 +1,8 @@
 // War Room: the Career Arsenal look for the Overview page. Draws the welcome header, the top-strip pills
-// and the flow / weekly bars / capacity / attention / insights panels from the same /api/data the rest
+// and the flow / weekly bars / attention / insights panels from the same /api/data the rest
 // of the dashboard uses. Does nothing unless <html data-theme="warroom"> is set (see theme.js).
 import { today, urgentAlerts } from './mission-model.mjs?v=sample-2';
-import { weeklyActivity, pipelineFlow, capacity, attention, insights, FLOW_LANES, FLOW_OUTCOMES } from './warroom-model.mjs?v=interactive-1';
+import { weeklyActivity, pipelineFlow, attention, insights, FLOW_LANES, FLOW_OUTCOMES } from './warroom-model.mjs?v=nocap-1';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -27,7 +27,6 @@ const IC = {
   cal: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>',
   scan: '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>',
   layers: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 4.5-8 4.5-8-4.5z"/><path d="M4 12.5l8 4.5 8-4.5"/></svg>',
-  cap: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-4.5L21 9l-9 4.5z"/><path d="M7 11v4.5c1.4 1.3 3 2 5 2s3.6-.7 5-2V11"/></svg>',
   chev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
 };
 
@@ -58,16 +57,14 @@ function renderStrip() {
 }
 
 function renderHero() {
-  const { d, m, mall } = ctx;
+  const { d, mall } = ctx;
   const f = d.stats?.funnel || {};
   const week = mall.upcoming.filter((i) => dayGap(i.date) < 7);
-  const strong = m.lanes.inbox.filter((x) => x.stack?.grade === 'strong').length;
   const parts = [];
   if (f.everApplied) parts.push(`Reply rate <b>${Math.round(f.responseRate || 0)}%</b> across ${fmt(f.everApplied)} applications sent.`);
   else parts.push('No applications sent yet.');
   if (week.length) { const n = week[0]; const k = dayGap(n.date); parts.push(`<b>${plural(week.length, 'interview')}</b> in the next 7 days, first ${esc(n.company)} ${k === 0 ? 'today' : k === 1 ? 'tomorrow' : `on ${shortDate(n.date)}`}${n.time ? ` at ${time12(n.time)}` : ''}.`); }
   else parts.push('No interviews on the calendar this week.');
-  if (strong) parts.push(`<b>${plural(strong, 'strong sample match', 'strong sample matches')}</b> waiting in the inbox.`);
   $('#wrLine').innerHTML = parts.join(' ');
 }
 
@@ -136,27 +133,6 @@ function renderBars() {
       <span class="lbl" aria-hidden="true">${shortDate(x.from)}</span></div>`).join('')}</div></div>`;
 }
 
-// ---------------------------------------------------------------- capacity card stack
-
-function renderCap() {
-  const { d, m } = ctx;
-  const c = capacity(d.stackContext, d.studyPlan, today());
-  const strong = m.lanes.inbox.filter((x) => x.stack?.grade === 'strong').length;
-  const cards = [
-    ...c.jobs.map((j) => ({ k: j.name, sub: j.known ? 'job on file' : 'hours not set', v: j.known ? `${fmt(j.hours)} h` : '' })),
-    ...c.study.map((s) => ({ k: 'Study', sub: s.name, v: `${fmt(s.hours)} h` })),
-  ];
-  if (!c.jobs.length) cards.push({ k: 'Role', sub: 'open slot', v: strong ? `${plural(strong, 'strong lead')}` : 'no job on file' });
-  const shown = cards.slice(0, 2);
-  $('#wrCapP').textContent = c.budget ? `Hours spoken for against your ${fmt(c.budget)}-hour week.` : 'Hours spoken for each week.';
-  $('#wrCap').innerHTML = `<div class="wr-stack n${shown.length}">
-    ${shown.map((x, i) => `<div class="wr-card c${i}"><span><b>${esc(x.k)}</b><small>${esc(x.sub)}</small></span><span>${esc(x.v)}</span></div>`).join('')}
-    <div class="wr-bal"><div class="l">Committed this week${cards.length > 2 ? ` · ${fmt(cards.length - 2)} more not shown` : ''}</div>
-      <div class="v">${fmt(c.committed)}<small>${c.budget ? ` of ${fmt(c.budget)} h` : ' h'}</small></div>
-      <div class="acts"><a href="#stacking" title="Work fit and sample capacity" aria-label="Work fit and sample capacity">${IC.layers}</a><a href="#learn" title="Study plan" aria-label="Study plan">${IC.cap}</a><a href="#interviews" title="Two-week calendar" aria-label="Two-week calendar">${IC.cal}</a></div></div>
-  </div>`;
-}
-
 // ---------------------------------------------------------------- attention accordion
 
 function renderAcc() {
@@ -203,7 +179,7 @@ export function renderWarRoom(d, m, mall) {
   if (!warRoomOn() || !d || !m) return;
   const first = !ctx;
   ctx = { d, m, mall: mall || m };
-  renderStrip(); renderHero(); renderFlow(); renderBars(); renderCap(); renderAcc(); renderIns();
+  renderStrip(); renderHero(); renderFlow(); renderBars(); renderAcc(); renderIns();
   // The bars rise once, on the first draw only.
   if (first) { const g = $('#wrGrid'); g.classList.add('rise'); setTimeout(() => g.classList.remove('rise'), 1800); }
 }

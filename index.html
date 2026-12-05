@@ -3,23 +3,181 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore Career Arsenal: adjust search profiles and fit scores, move sample jobs through the pipeline, add interviews and preview tailored application and prep packets.">
-  <title>Career Arsenal — Inside the War Room</title>
+  <meta name="description" content="An AI job search assistant on your own PC: finds jobs, scores fit, tailors your resume and cover letter, and preps interviews. Join the free beta.">
+  <title>Career Arsenal | AI Job Search Assistant on Your PC</title>
   <link rel="icon" href="demo/career-arsenal-mark.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://sh0t250.github.io/career-arsenal-demo/">
+  <meta name="theme-color" content="#0a0f11">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Career Arsenal">
+  <meta property="og:title" content="Career Arsenal | AI Job Search Assistant on Your PC">
+  <meta property="og:description" content="An AI job search assistant on your own PC: finds jobs, scores fit, tailors your resume and cover letter, and preps interviews. Join the free beta.">
+  <meta property="og:url" content="https://sh0t250.github.io/career-arsenal-demo/">
+  <meta property="og:image" content="https://sh0t250.github.io/career-arsenal-demo/assets/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Career Arsenal War Room dashboard with sample data.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Career Arsenal | AI Job Search Assistant on Your PC">
+  <meta name="twitter:description" content="An AI job search assistant on your own PC: finds jobs, scores fit, tailors your resume and cover letter, and preps interviews. Join the free beta.">
+  <meta name="twitter:image" content="https://sh0t250.github.io/career-arsenal-demo/assets/og-card.jpg">
+  <!-- FAQPage text is copied from the FAQ section below; regenerate it when the FAQ changes. -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://sh0t250.github.io/career-arsenal-demo/#org",
+      "name": "Career Arsenal",
+      "url": "https://sh0t250.github.io/career-arsenal-demo/",
+      "logo": "https://sh0t250.github.io/career-arsenal-demo/demo/career-arsenal-mark.svg",
+      "founder": {
+        "@type": "Person",
+        "name": "Austin Jones"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sh0t250.github.io/career-arsenal-demo/#website",
+      "name": "Career Arsenal",
+      "url": "https://sh0t250.github.io/career-arsenal-demo/",
+      "publisher": {
+        "@id": "https://sh0t250.github.io/career-arsenal-demo/#org"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Career Arsenal",
+      "url": "https://sh0t250.github.io/career-arsenal-demo/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Windows 11",
+      "description": "An AI job search assistant that runs on your own computer with your own AI account. It finds jobs, scores fit, tailors resumes and cover letters from your verified experience, and builds interview prep packs.",
+      "image": "https://sh0t250.github.io/career-arsenal-demo/assets/og-card.jpg",
+      "author": {
+        "@type": "Person",
+        "name": "Austin Jones"
+      },
+      "publisher": {
+        "@id": "https://sh0t250.github.io/career-arsenal-demo/#org"
+      },
+      "offers": {
+        "@type": "Offer",
+        "name": "Free founding beta",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Will it apply to jobs for me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It finds jobs, scores them and drafts your documents. You review everything and press Submit yourself. By default, it doesn't send an application or a message without your approval. Once you feel comfortable, you can set it up to submit for you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What computer and browser do I need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Windows 11 computer with Google Chrome. Career Arsenal is built and tested on Windows 11 and in Chrome only. It may run on Mac, Linux or other browsers, but those haven't been tested and aren't supported, so use them at your own risk."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to know how to code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. You need to be comfortable installing an app and following steps on screen. The guided setup walks you through it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's involved in setting up the AI app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Career Arsenal runs inside an AI app on your computer, such as the Claude desktop app. Here's what that takes: Know your way around the app. You'll be working in it every day. We cover the basics on the setup call. Create a project. Career Arsenal gets its own project in the app. Give it access to your computer. The AI agent, and the app that runs it, need permission to read and write the Career Arsenal files and run its tools. It asks before it acts. Connect your research tools. Set up your own accounts for tools like Firecrawl and Perplexity, and, if you use Agent Reach, give the AI access to the sites you're logged in to. Install the skills. Skills are add-ons that teach the agent each job-search task. They need to be installed and set up. Pick your model and thinking level. In Claude's model picker you choose the model and an effort level, which sets how much thinking it does. Higher effort is more thorough but slower and uses more of your plan. You can change both at any time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which AI plan do I need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Career Arsenal runs in Claude Code, which comes with Claude's paid plans, not the free one. For heavy daily use, I recommend Claude's Max or Ultra plan; I use Ultra myself. Career Arsenal does much of its job searching and sorting through Jev instead of Claude, which cuts costs significantly. Firecrawl and Perplexity, which it uses for research, are very cheap to use in my experience, and Agent Reach, set up properly, keeps costs down too. So you may get by with a regular Pro plan, depending on how much you use it. Most people should start on Pro and upgrade if they hit its limits. Check Claude's current plans and prices; you pay Anthropic directly, and none of it goes through me."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where does my information go?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It's stored on your computer, not with me. Whatever the AI app reads, such as your résumé when it tailors one, is sent to that provider and processed under its terms. I don't keep a copy of your résumé or job history. See the privacy notice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you need remote control of my computer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. You share your screen on a video call and do the clicking yourself. Remote control only happens if you ask for it and agree, and you can end it at any time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you guarantee interviews or a job?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Career Arsenal takes the repetitive work off your plate so you can focus on the right applications. Results depend on your field, your experience and the job market."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the beta really free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The setup call, the four check-ins and updates cost nothing, and no card is needed. Costs that may apply: Your Claude plan. Claude Code needs a paid Claude plan, which you pay to Anthropic directly. Research tool credits. Jev, Firecrawl and Perplexity run on your own accounts with pay-as-you-go API credits, paid to each provider. Jev cuts costs significantly, and in my experience Firecrawl and Perplexity are very cheap to use. Agent Reach. It needs no API key or credits, but it reads sites like LinkedIn through your own logged-in accounts, so you give your AI access to those logins. None of these costs go to me."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you make money?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Through affiliate links. Some links on my Tools I use page earn me a commission if you buy through them. Career Arsenal itself, the beta and the updates are free, and I don't sell your information."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this the same as career-ops?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Career Arsenal is built on career-ops, an open-source job-search project by Santiago Fernández de Valderrama, released under the MIT license. The War Room dashboard and the guided setup are mine. Career Arsenal isn't affiliated with or endorsed by career-ops."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
   <link rel="preload" href="demo/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="showcase.css">
+  <link rel="stylesheet" href="showcase.css?v=beta-2">
   <script src="showcase.js?v=invite-1" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header wrap">
     <a class="brand" href="#" aria-label="Career Arsenal home"><img src="demo/career-arsenal-mark.svg" alt="" width="40" height="40"><span>Career Arsenal</span></a>
-    <nav aria-label="Main navigation"><a href="#tour">Take the tour</a><a href="#benefits">Why it helps</a><a class="nav-demo" href="demo/?theme=warroom">Try demo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></nav>
+    <nav aria-label="Main navigation"><a href="#tour">Take the tour</a><a href="#plans">Free beta</a><a href="#faq">FAQ</a><a href="tools.html">Tools I use</a><a class="nav-demo" href="demo/?theme=warroom">Try demo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></nav>
   </header>
   <main id="main">
     <section class="intro wrap" aria-labelledby="intro-title">
-      <div class="intro-title"><h1 id="intro-title">The Job Search.<br><span>A Clear Next Move.</span></h1><p class="byline">A custom job-search interface by Austin Jones</p></div>
-      <div class="intro-copy"><p>Choose a search profile. See why a job fits, move it through the pipeline and prepare for the interview. Profiles, parameters and scoring were already part of the system; this is my custom interface for the whole workflow.</p><p><strong>Bring your own AI agent.</strong> Run the full system from your preferred AI agent. I use Claude Code Desktop. The agent runs separately; no AI agent is built into this dashboard.</p><a class="button primary" href="demo/?theme=warroom">Try interactive demo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><p class="small">No sign-in or AI agent needed for this sample demo.</p></div>
+      <div class="intro-title"><h1 id="intro-title">Job searching is a full-time job.<br><span>Hand off the busywork.</span></h1><p class="byline">Career Arsenal by Austin Jones</p></div>
+      <div class="intro-copy"><p>Career Arsenal is an AI job search assistant. It finds jobs that fit, scores each one, writes a tailored résumé and cover letter from your real experience, and builds prep packs for your interviews. Follow-ups and deadlines live in one dashboard.</p><p><strong>You stay in charge.</strong> It runs on your own computer with your own AI account. You review every application and press Submit yourself, and once you trust it, you can let it submit for you.</p><div class="intro-actions"><a class="button primary" href="demo/?theme=warroom">Try the live demo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="button ghost" href="#plans">Join the free beta</a></div><p class="small">The demo uses sample data. No sign-in needed.</p></div>
     </section>
 
     <section class="tour wrap" id="tour" aria-labelledby="tour-title" aria-roledescription="carousel">
@@ -48,11 +206,63 @@
       </div>
     </section>
 
+    <section class="plans wrap" id="plans" aria-labelledby="plans-title">
+      <div class="section-lead"><h2 id="plans-title">Free founding beta.<br>Help shape what comes next.</h2><p>I'm setting Career Arsenal up for a small group of job seekers, free, in exchange for honest feedback. Spots are limited because every setup is done with you, one person at a time.</p></div>
+      <article class="sprint" aria-labelledby="sprint-title">
+        <div class="sprint-head">
+          <h3 id="sprint-title">Founding Beta <span>Guided Setup + 4-Week Sprint</span></h3>
+          <p class="price"><strong>Free.</strong> No payment, no card.</p>
+          <p class="sprint-pitch">We set it up together on a video call, tune it to the jobs you want, then check in every week for a month while you put it to work.</p>
+          <!-- Signup is not live. Connect this form to the email tool (MailerLite or Kit) and enable the fields and button. -->
+          <form class="beta-form" aria-describedby="beta-status" onsubmit="return false">
+            <label>Name<input type="text" name="name" autocomplete="name" disabled></label>
+            <label>Email<input type="email" name="email" autocomplete="email" disabled></label>
+            <label>The job or field you're aiming for<input type="text" name="target" disabled></label>
+            <label class="check"><input type="checkbox" name="windows" disabled> I have a Windows PC</label>
+            <button class="button primary is-pending" type="submit" disabled>Signup opens soon</button>
+          </form>
+          <p class="small" id="beta-status">Signup isn't open yet. Limited spots when it opens.</p>
+        </div>
+        <ol class="sprint-track">
+          <li><span class="when">Setup call</span><h4>Get it running on your computer</h4><p>You share your screen and do the clicking while I guide you. We install it, connect your AI account and load your résumé.</p></li>
+          <li><span class="when">Setup call</span><h4>Tune it to you</h4><p>Target roles, locations, pay floor and the job sources that matter in your field, so the scores mean something.</p></li>
+          <li><span class="when">Weeks 1 to 4</span><h4>Four weekly check-ins</h4><p>We look at what it found, adjust the scoring and work through what's slowing you down.</p></li>
+          <li><span class="when">Ongoing</span><h4>Updates included</h4><p>Every update I ship is free.</p></li>
+        </ol>
+      </article>
+      <div class="plan-rows">
+        <article class="plan-row" aria-labelledby="ask-title"><div class="plan-name"><h3 id="ask-title">What I ask in return</h3></div><ul class="ask-list"><li>Honest feedback on our calls: what worked and what didn't.</li><li>A simple time log on a few tasks, before and after, so we can measure real time saved.</li><li>Reviews are optional. If you write one, say you got the setup free. It doesn't have to be positive.</li></ul></article>
+        <article class="plan-row" aria-labelledby="free-title"><div class="plan-name"><h3 id="free-title">Do it yourself</h3><p class="price"><strong>Free</strong></p></div><p>The dashboard and a written setup guide. You install and configure it on your own, at your own pace.</p><p class="plan-status">Free kit coming soon</p></article>
+      </div>
+      <div class="plan-notes">
+        <div><h3>You also need an AI subscription.</h3><p>Career Arsenal runs inside an AI coding app on your computer, on your own account, paid directly to the provider. I recommend the Claude desktop app (its Code tab). Codex also works. A plain chat window can't run it.</p></div>
+        <div><h3>How I keep it free</h3><p>I don't charge for Career Arsenal. Some links on my <a href="tools.html">Tools I use</a> page are affiliate links: if you buy through one, I earn a commission. I only list tools I use myself, and you never need to buy anything through an affiliate link to use Career Arsenal.</p></div>
+        <div><h3>Have a feature idea?</h3><ul><li><strong>Useful to everyone:</strong> tell me during the beta, and it may go into the free updates.</li><li><strong>Won't build:</strong> anything that hides what it's doing, breaks a site's terms, or puts false information on a résumé.</li></ul></div>
+      </div>
+    </section>
+
+    <section class="faq wrap" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <div class="faq-list">
+        <details><summary>Will it apply to jobs for me?</summary><p>No. It finds jobs, scores them and drafts your documents. You review everything and press Submit yourself. By default, it doesn't send an application or a message without your approval. Once you feel comfortable, you can set it up to submit for you.</p></details>
+        <details><summary>What computer and browser do I need?</summary><p>A Windows 11 computer with Google Chrome. Career Arsenal is built and tested on Windows 11 and in Chrome only. It may run on Mac, Linux or other browsers, but those haven't been tested and aren't supported, so use them at your own risk.</p></details>
+        <details><summary>Do I need to know how to code?</summary><p>No. You need to be comfortable installing an app and following steps on screen. The guided setup walks you through it.</p></details>
+        <details><summary>What's involved in setting up the AI app?</summary><p>Career Arsenal runs inside an AI app on your computer, such as the Claude desktop app. Here's what that takes:</p><ul><li><strong>Know your way around the app.</strong> You'll be working in it every day. We cover the basics on the setup call.</li><li><strong>Create a project.</strong> Career Arsenal gets its own project in the app.</li><li><strong>Give it access to your computer.</strong> The AI agent, and the app that runs it, need permission to read and write the Career Arsenal files and run its tools. It asks before it acts.</li><li><strong>Connect your research tools.</strong> Set up your own accounts for tools like Firecrawl and Perplexity, and, if you use Agent Reach, give the AI access to the sites you're logged in to.</li><li><strong>Install the skills.</strong> Skills are add-ons that teach the agent each job-search task. They need to be installed and set up.</li><li><strong>Pick your model and thinking level.</strong> In Claude's model picker you choose the model and an effort level, which sets how much thinking it does. Higher effort is more thorough but slower and uses more of your plan. You can change both at any time.</li></ul></details>
+        <details><summary>Which AI plan do I need?</summary><p>Career Arsenal runs in Claude Code, which comes with Claude's paid plans, not the free one. For heavy daily use, I recommend Claude's Max or Ultra plan; I use Ultra myself. Career Arsenal does much of its job searching and sorting through Jev instead of Claude, which cuts costs significantly. Firecrawl and Perplexity, which it uses for research, are very cheap to use in my experience, and Agent Reach, set up properly, keeps costs down too. So you may get by with a regular Pro plan, depending on how much you use it. Most people should start on Pro and upgrade if they hit its limits. Check Claude's current plans and prices; you pay Anthropic directly, and none of it goes through me.</p></details>
+        <details><summary>Where does my information go?</summary><p>It's stored on your computer, not with me. Whatever the AI app reads, such as your résumé when it tailors one, is sent to that provider and processed under its terms. I don't keep a copy of your résumé or job history. See the <a href="privacy.html">privacy notice</a>.</p></details>
+        <details><summary>Do you need remote control of my computer?</summary><p>No. You share your screen on a video call and do the clicking yourself. Remote control only happens if you ask for it and agree, and you can end it at any time.</p></details>
+        <details><summary>Can you guarantee interviews or a job?</summary><p>No. Career Arsenal takes the repetitive work off your plate so you can focus on the right applications. Results depend on your field, your experience and the job market.</p></details>
+        <details><summary>Is the beta really free?</summary><p>Yes. The setup call, the four check-ins and updates cost nothing, and no card is needed. Costs that may apply:</p><ul><li><strong>Your Claude plan.</strong> Claude Code needs a paid Claude plan, which you pay to Anthropic directly.</li><li><strong>Research tool credits.</strong> Jev, Firecrawl and Perplexity run on your own accounts with pay-as-you-go API credits, paid to each provider. Jev cuts costs significantly, and in my experience Firecrawl and Perplexity are very cheap to use.</li><li><strong>Agent Reach.</strong> It needs no API key or credits, but it reads sites like LinkedIn through your own logged-in accounts, so you give your AI access to those logins.</li></ul><p>None of these costs go to me.</p></details>
+        <details><summary>How do you make money?</summary><p>Through affiliate links. Some links on my <a href="tools.html">Tools I use</a> page earn me a commission if you buy through them. Career Arsenal itself, the beta and the updates are free, and I don't sell your information.</p></details>
+        <details><summary>Is this the same as career-ops?</summary><p>Career Arsenal is built on career-ops, an open-source job-search project by Santiago Fernández de Valderrama, released under the MIT license. The War Room dashboard and the guided setup are mine. Career Arsenal isn't affiliated with or endorsed by career-ops.</p></details>
+      </div>
+    </section>
+
     <section class="map-section" aria-labelledby="map-title"><div class="wrap map-inner"><div><h2 id="map-title">See how it fits together.</h2><p>The Floorplan map connects the screens to the code and the sample data behind them. Follow the demo path, or explore how the full local system is organized.</p></div><a class="button map-link" href="architecture.html">Explore the interactive map <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></section>
 
     <section class="demo-details wrap" aria-labelledby="demo-title"><h2 id="demo-title">A real interface.<br>A safe place to explore.</h2><div class="demo-copy"><p><strong>The people, companies, documents and scores are illustrative.</strong> Start with sample history, then move jobs through the pipeline, review the inbox and add interviews. Applying targeting preferences recalculates fit scores with transparent rules in your browser. Status changes update the sample overview.</p><p>Preview a résumé/CV, cover letter and interview prep packet tailored to a sample role. The full prep workflow can research employer sites, public interview and salary reports, and Reddit discussions through tools including Firecrawl and Agent Reach. This demo uses fictional examples and makes no external research requests.</p><p>Edits and presets stay in this browser tab; use “Reset demo” to start again. The demo does not connect to Gmail, Google Calendar or private files, send applications or messages, or run live AI. Learn and Websites are intentionally empty.</p><a class="button primary" href="demo/?theme=warroom">Try interactive demo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></section>
   </main>
-  <footer class="wrap"><span>Career Arsenal by Austin Jones.</span><div><a href="https://austin.ironstack.pro/" target="_blank" rel="noopener noreferrer">More of my work</a><a href="LICENSE.txt">Open-source license</a></div></footer>
+  <footer class="wrap"><div class="foot-id"><span>Career Arsenal by Austin Jones.</span><span>Contact: email address coming soon</span></div><div><a href="tools.html">Tools I use</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="LICENSE.txt">Open-source license</a><a href="https://austin.ironstack.pro/" target="_blank" rel="noopener noreferrer">More of my work</a></div></footer>
 </body>
 </html>
 

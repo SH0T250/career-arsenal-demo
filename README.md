@@ -16,4 +16,19 @@ The public demo performs no live AI evaluation, external research, sending, scan
 
 This site uses static files and needs no backend service. To run locally, serve this directory with `python -m http.server 8844 --bind 127.0.0.1` and open `http://127.0.0.1:8844/`.
 
+## SEO and the custom domain
+
+`index.html` carries the title, description, canonical URL, Open Graph and Twitter tags, and JSON-LD (Organization, WebSite, SoftwareApplication, FAQPage). `robots.txt` and `sitemap.xml` sit at the site root. The FAQPage schema copies the visible FAQ: after editing the FAQ, run `node tools/update-faq-schema.mjs`.
+
+Every absolute URL currently points at `https://sh0t250.github.io/career-arsenal-demo/`. While the site lives there, `robots.txt` has no effect: crawlers only read `/robots.txt` at the host root. Submit `sitemap.xml` directly in Google Search Console instead, using a URL-prefix property for the github.io address.
+
+After buying the domain, follow GitHub's order (Pages first, DNS second), which prevents a domain takeover:
+
+1. Verify `your-domain.com` in your GitHub account settings (Pages, then Verified domains).
+2. In this repository's Pages settings, enter `your-domain.com` as the custom domain and save. GitHub commits the `CNAME` file. Don't add it by hand before this step.
+3. At the registrar, point DNS at GitHub Pages: A/AAAA records for the apex and a `www` CNAME to `sh0t250.github.io`.
+4. Turn on Enforce HTTPS once GitHub offers it (it can take up to a day after DNS resolves).
+5. Switch the absolute URLs: `grep -rl "sh0t250.github.io/career-arsenal-demo/" --include=*.html --include=*.xml --include=*.txt . | xargs sed -i 's#https://sh0t250.github.io/career-arsenal-demo/#https://your-domain.com/#g'`
+6. Submit `https://your-domain.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools. `robots.txt` now sits at the host root and starts working.
+
 The open-source license is included in LICENSE.txt. Font licenses are included with the font files. The interactive map was created with Floorplan.

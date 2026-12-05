@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sh0t250.github.io/career-arsenal-demo/sitemap.xml

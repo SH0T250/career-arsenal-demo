@@ -105,13 +105,6 @@ export function insights(d, m, t = today()) {
     out.push({ tone: 'violet', tag: 'Pace', title: `${now} sent this week, ${now >= avg ? 'at or above' : 'below'} your average`,
       body: `Your last four weeks averaged ${Number.isInteger(avg) ? avg : avg.toFixed(1)} a week.`, cta: 'See applications', go: 'applications' });
   }
-  const inbox = m.lanes?.inbox || [];
-  const strong = inbox.filter((x) => x.stack?.grade === 'strong');
-  if (strong.length) {
-    const jd = strong.filter((x) => x.stack.basis === 'jd').length;
-    out.push({ tone: 'mint', tag: 'Opportunity', title: `${strong.length} strong sample match${strong.length === 1 ? '' : 'es'} in the inbox`,
-      body: `${jd} graded from the full job description, ${strong.length - jd} from the title alone.`, cta: 'See the slots', go: 'stacking' });
-  }
   const hi = (m.lanes?.review || []).filter((r) => (r.sc ?? 0) >= 4).length;
   if (hi) {
     out.push({ tone: 'mint', tag: 'Opportunity', title: `${hi} role${hi === 1 ? '' : 's'} scored 4.0 or higher, not sent yet`,
