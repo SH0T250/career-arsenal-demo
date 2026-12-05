@@ -4,8 +4,8 @@
 // and "open folder" for the packet mirror on this PC.
 
 import { build, scoreOf, isoLocal, today, urgentAlerts, followUps, mailActions, mailConfirmRows, systemStatus, calendarDays, profileView, profilesOf, PROFILES, platformRating, platformFilter, PLATFORM_FILTERS } from './mission-model.mjs?v=sample-2';
-import { renderWarRoom, initWarRoom, warRoomOn } from './warroom.js?v=nocap-1';
-import { renderSampleDocument } from './sample-documents.mjs?v=workflow-1';
+import { renderWarRoom, initWarRoom, warRoomOn } from './warroom.js?v=nocap-2';
+import { renderSampleDocument } from './sample-documents.mjs?v=nocap-2';
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = (n) => Number(n || 0).toLocaleString('en-US');
@@ -50,7 +50,7 @@ const LANE_CARDS = 3;
 const TABLE_ROWS = 12;
 const PAGE = 50;
 const JEV_LANE = { career_track: 'Career track', stack_lane: 'Flexible work', off_target: 'Off-target' };
-const VIEWS = ['overview', 'applications', 'interviews', 'mail', 'inbox', 'stacking', 'documents', 'answers', 'learn', 'platforms', 'websites', 'targeting', 'scans', 'settings'];
+const VIEWS = ['overview', 'applications', 'interviews', 'mail', 'inbox', 'work-fit', 'documents', 'answers', 'learn', 'platforms', 'websites', 'targeting', 'scans', 'settings'];
 
 let DATA = null;
 let M = null;
@@ -1124,13 +1124,13 @@ function renderRules() {
     <div class="rules-grid">${briefCols || '<p class="empty-p">No brief found. The preset has no modes/_brief.md.</p>'}</div></section>`;
 }
 
-// ---------------------------------------------------------------- stacking page
+// ---------------------------------------------------------------- work fit page
 
-function renderStacking() {
+function renderWorkFit() {
   const box = $('#skBody');
   if (!box || !DATA) return;
   const rows=M.lanes.inbox.filter(x=>x.stack).sort((a,b)=>b.stack.score-a.stack.score).slice(0,8);
-  box.innerHTML='<div class="two-col"><section class="panel pad"><h2>Example fit review</h2><p class="hint">Your applied role, location and minimum pay preferences set these illustrative scores. They do not describe real jobs or Austin’s personal criteria.</p><ul class="plain">'+rows.map(x=>'<li><b>'+esc(x.company)+'</b> — '+esc(x.role)+stackBlock(x)+'</li>').join('')+'</ul><a class="btn" href="#targeting">Change parameters and see the rules</a></section><section class="panel pad"><h2>Example weekly capacity</h2><p>A fictional 40-hour planning budget includes 12 hours of project work and 2 hours of portfolio practice. These values are illustrative.</p><p class="hint">The live dashboard can calculate capacity from configured work and study blocks. This copy contains no personal schedule or accounts.</p><a class="btn" href="#interviews">Explore the sample calendar</a></section></div>';
+  box.innerHTML='<div class="two-col"><section class="panel pad"><h2>Example fit review</h2><p class="hint">Your applied role, location and minimum pay preferences set these illustrative scores. They do not describe real jobs or Austin’s personal criteria.</p><ul class="plain">'+rows.map(x=>'<li><b>'+esc(x.company)+'</b>: '+esc(x.role)+stackBlock(x)+'</li>').join('')+'</ul><a class="btn" href="#targeting">Change parameters and see the rules</a></section><section class="panel pad"><h2>Example weekly capacity</h2><p>A fictional 40-hour planning budget includes 12 hours of project work and 2 hours of portfolio practice. These values are illustrative.</p><p class="hint">The live dashboard can calculate capacity from configured work and study blocks. This copy contains no personal schedule or accounts.</p><a class="btn" href="#interviews">Explore the sample calendar</a></section></div>';
 }
 
 async function presetAction(url, body, okMsg) {
@@ -1833,7 +1833,7 @@ function renderLiveTag() {
   $('#dataTagText').textContent = sseLive ? base : reconnecting ? 'Reconnecting…' : 'Connecting…';
 }
 
-const PAGE_RENDER = { interviews: renderInterviews, mail: renderMail, inbox: renderInboxPage, stacking: renderStacking, documents: renderDocs, answers: loadAnswers, learn: loadLearn, platforms: loadPlatforms, websites: loadWebsites, targeting: loadPresets, scans: renderScans, settings: renderSettings };
+const PAGE_RENDER = { interviews: renderInterviews, mail: renderMail, inbox: renderInboxPage, 'work-fit': renderWorkFit, documents: renderDocs, answers: loadAnswers, learn: loadLearn, platforms: loadPlatforms, websites: loadWebsites, targeting: loadPresets, scans: renderScans, settings: renderSettings };
 
 // In the All view a Stack job carries a small tag so the two can be told apart.
 const stackChip = (x) => (prof === 'all' && profilesOf(x).includes('stack') ? '<span class="chip stack">Flexible</span>' : '');

@@ -57,19 +57,19 @@ export function renderSampleDocument(job = {}, kind = 'resume', interview = null
   const target = `<p><strong>Target:</strong> ${esc(role)} at ${esc(company)}</p>`;
 
   if (kind === 'resume') return {
-    title: `Sample résumé / CV — ${role}`,
+    title: `Sample résumé / CV: ${role}`,
     html: `${intro}${fullSystem}<h2>Jordan Taylor</h2><p>Example City, USA · jordan.taylor@example.com</p>${target}
       <h3>Professional summary</h3><p>Operations coordinator focused on ${esc(profile.focus)}. Brings a consistent approach to clarifying requirements, tracking decisions and preparing usable documentation. Seeking to apply that experience to the ${esc(role)} role at ${esc(company)}.</p>
       <h3>Core skills</h3>${list(profile.skills)}
       <h3>Professional experience</h3><p><strong>Operations Coordinator · Example Operations Co.</strong><br>2023–Present · Fictional employer</p>${list([profile.proof, 'Maintained a weekly owner-and-due-date register, separated blocked items from ready work, and documented escalation decisions.', 'Prepared concise stakeholder updates and handoff notes linked to the relevant source material.'])}
       <p><strong>Project Support Associate · Example Services Co.</strong><br>2021–2023 · Fictional employer</p>${list(['Maintained revision history and organized project records so the team could locate the current approved information.', 'Converted recurring questions into an onboarding guide and a reusable review checklist.'])}
-      <h3>Selected project</h3><p><strong>Shared delivery register</strong> — A fictional practice project connecting requirements, owners, due dates and review evidence in one documented workflow.</p>
+      <h3>Selected project</h3><p><strong>Shared delivery register</strong>. A fictional practice project connecting requirements, owners, due dates and review evidence in one documented workflow.</p>
       <h3>Education</h3><p>Bachelor of Business Administration · Example State University · 2021<br>Fictional education record</p>
       <h3>How this sample is tailored</h3><p>The target title, summary, skills and first experience example change with the selected role’s focus. Standard headings and a single-column text structure demonstrate ATS-oriented formatting. Actual qualifications, keywords and accomplishments must be verified against the full job description and candidate record.</p>`,
   };
 
   if (kind === 'cover') return {
-    title: `Sample cover letter — ${company}`,
+    title: `Sample cover letter: ${company}`,
     html: `${intro}${fullSystem}<h2>Jordan Taylor</h2><p>jordan.taylor@example.com</p>${target}
       <p>Dear Hiring Team,</p><p>I am interested in the ${esc(role)} opportunity at ${esc(company)}. My background in operations coordination has centered on ${esc(profile.focus)}, with particular attention to making requirements, decisions and next steps understandable to the people doing the work.</p>
       <p>In one sample project, I ${esc(profile.proof.charAt(0).toLowerCase() + profile.proof.slice(1))} That experience reflects how I approach delivery: establish the source of truth, give actions clear owners, and check the handoff before considering the work complete.</p>
@@ -85,7 +85,7 @@ export function renderSampleDocument(job = {}, kind = 'resume', interview = null
     ['Location', text(event.location, 'Not provided')],
   ];
   return {
-    title: `Sample interview prep — ${company}`,
+    title: `Sample interview prep: ${company}`,
     html: `${intro}${fullSystem}<h2>Interview preparation packet</h2><dl>${meeting.map(([label, value]) => `<dt>${esc(label)}</dt><dd>${esc(value)}</dd>`).join('')}</dl>
       <p><strong>Calendar simulation:</strong> these details come from the sample interview in this browser tab. No Gmail account or Google Calendar event is accessed or changed.</p>
       <h3>Your opening summary</h3><p>“I’m Jordan Taylor, an operations coordinator focused on ${esc(profile.focus)}. I organize the evidence, make ownership clear and follow through on handoffs. I’m interested in learning what success in the ${esc(role)} role at ${esc(company)} looks like and where that approach can help.”</p>

@@ -92,8 +92,8 @@
     const job = data.tracker.find((r) => r.num === 676);
     const calendarPresent = w.invite.accepted && w.interviews.some((iv) => iv.id === inviteInterviewId);
     return { id: inviteId, from: 'Avery Chen <avery.chen@example.com>', to: 'Jordan Taylor <jordan.taylor@example.com>',
-      subject: `Interview invitation — ${job.role} at ${job.company}`, company: job.company, role: job.role, row: job.num,
-      body: `Hi Jordan, we would like to meet with you about the ${job.role} role at ${job.company}. Please accept this sample invite to confirm the time below. We will discuss your project coordination experience and answer your questions. — Avery, fictional hiring team`,
+      subject: `Interview invitation: ${job.role} at ${job.company}`, company: job.company, role: job.role, row: job.num,
+      body: `Hi Jordan, we would like to meet with you about the ${job.role} role at ${job.company}. Please accept this sample invite to confirm the time below. We will discuss your project coordination experience and answer your questions. Avery, fictional hiring team`,
       date: w.invite.date, time: '10:00', round: 'Screen', location: 'Sample video interview',
       accepted: w.invite.accepted, interviewId: w.invite.accepted ? inviteInterviewId : null, calendarPresent, prepReady: calendarPresent };
   }
